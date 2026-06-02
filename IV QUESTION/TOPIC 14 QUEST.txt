@@ -1,0 +1,1455 @@
+-- ================================================
+-- CUMULATIVE INTERVIEW QUESTIONS
+-- 14 Topics × 5 Questions = 70 Questions
+-- Each topic includes all previous concepts
+-- Based on real interview patterns from:
+-- JP Morgan, Goldman Sachs, TCS, Accenture, 
+-- Deloitte, Amazon, Flipkart, HDFC Tech
+-- Database: dvdrental
+-- ================================================
+
+
+-- ================================================
+-- TOPIC 1: SELECT, WHERE, ORDER BY, LIMIT
+-- (JP Morgan / TCS style — basic screening)
+-- ================================================
+
+-- Q1.1 [EASY]
+-- Get the title, rental_rate and rating of all films
+-- rated 'PG' or 'PG-13'
+-- Order by rental_rate highest first
+-- Show only top 10
+
+
+
+-- Q1.2 [EASY]
+-- Find all customers whose email contains 
+-- the word 'sakilacustomer'
+-- Show first name, last name, email
+-- Order by first name
+
+
+
+-- Q1.3 [MEDIUM]
+-- Find all films where rental_rate is between 
+-- 2.99 and 4.99 AND rental_duration is more 
+-- than 5 days
+-- Order by rental_duration DESC, rental_rate ASC
+
+
+
+-- Q1.4 [MEDIUM]
+-- Get all films that have 'love' OR 'war' 
+-- in their title (case insensitive)
+-- Show title and description
+-- Order by title
+
+
+
+-- Q1.5 [HARD]
+-- Find all active customers (active=1) 
+-- from store 1 whose last name starts 
+-- with letters A through M
+-- Order by last name
+-- Show only first 20
+
+
+
+-- ================================================
+-- TOPIC 2: GROUP BY, HAVING, COUNT, SUM, AVG
+-- Builds on: SELECT WHERE ORDER BY
+-- (Deloitte / Accenture style)
+-- ================================================
+
+-- Q2.1 [EASY]
+-- How many films are in each rating?
+-- Only show ratings that have more than 
+-- 200 films
+-- Order by count DESC
+
+
+
+-- Q2.2 [EASY]
+-- What is the average rental rate per 
+-- rental duration (number of days)?
+-- Round to 2 decimal places
+-- Order by rental_duration
+
+
+
+-- Q2.3 [MEDIUM]
+-- Find all film ratings where the 
+-- MAXIMUM rental rate is above 4.00
+-- AND the average rental rate is above 3.00
+-- Show rating, max rate, avg rate
+
+
+
+-- Q2.4 [MEDIUM — JP Morgan style]
+-- How many active vs inactive customers 
+-- are there per store?
+-- Show store_id, active status, 
+-- and customer count
+-- Order by store_id, active DESC
+
+
+
+-- Q2.5 [HARD — Deloitte style]
+-- Find film ratings where total number 
+-- of films with rental_rate > 2.99 
+-- is more than 100
+-- Show rating and that specific count
+-- (HINT: use SUM with CASE WHEN inside 
+-- GROUP BY — a classic interview trick)
+
+
+
+-- ================================================
+-- TOPIC 3: INNER JOIN
+-- Builds on: SELECT WHERE GROUP BY HAVING
+-- (Amazon / Flipkart style)
+-- ================================================
+
+-- Q3.1 [EASY]
+-- Join customer and payment
+-- Show customer full name and 
+-- every payment amount they made
+-- Order by customer last name
+
+
+
+-- Q3.2 [EASY]
+-- Join film and film_category and category
+-- Show film title and its category name
+-- Only show films in 'Action' category
+
+
+
+-- Q3.3 [MEDIUM]
+-- Find the total amount paid per customer
+-- Show customer_id, full name, total paid
+-- Only customers who paid more than ₹100
+-- Order by total paid DESC
+
+
+
+-- Q3.4 [MEDIUM — TCS interview question]
+-- Which actor has appeared in the most films?
+-- Show actor full name and film count
+-- Show top 5 only
+
+
+
+-- Q3.5 [HARD — Goldman Sachs style]
+-- Find the average payment amount 
+-- per film category
+-- Show category name and average payment
+-- Only categories where average > 4.00
+-- Order by average DESC
+
+
+
+-- ================================================
+-- TOPIC 4: LEFT JOIN, RIGHT JOIN, FULL OUTER JOIN
+-- Builds on: all above
+-- (HDFC Tech / Infosys style)
+-- ================================================
+
+-- Q4.1 [EASY]
+-- Find all films that have NEVER 
+-- been added to inventory
+-- Show film title only
+
+
+
+-- Q4.2 [EASY]
+-- Show all customers and their 
+-- total number of rentals
+-- Include customers with ZERO rentals
+-- Order by total rentals DESC
+
+
+
+-- Q4.3 [MEDIUM — JP Morgan style]
+-- Find all staff members and the total 
+-- payments they processed
+-- Include staff who processed NO payments
+-- Show full name and total (0 if none)
+
+
+
+-- Q4.4 [MEDIUM]
+-- Find all categories that have NO films
+-- assigned to them
+-- Show category name
+
+
+
+-- Q4.5 [HARD — Amazon interview style]
+-- For each customer show:
+-- total rentals, total payments, 
+-- and total amount paid
+-- Include customers with no activity
+-- Order by total amount DESC
+-- (HINT: multiple LEFT JOINs)
+
+
+
+-- ================================================
+-- TOPIC 5: UNION, UNION ALL, INTERSECT, EXCEPT
+-- Builds on: all above
+-- (Accenture / Wipro style)
+-- ================================================
+
+-- Q5.1 [EASY]
+-- Create a combined list of 
+-- all first names from customer table 
+-- and all first names from staff table
+-- No duplicates
+-- Order alphabetically
+
+
+
+-- Q5.2 [EASY]
+-- Find customer_ids that appear in BOTH 
+-- the rental AND payment tables
+-- (customers who rented AND paid)
+-- Use INTERSECT
+
+
+
+-- Q5.3 [MEDIUM — TCS interview]
+-- Find customers who have rented a film 
+-- but whose customer_id does NOT appear 
+-- in the payment table
+-- Use EXCEPT
+
+
+
+-- Q5.4 [MEDIUM]
+-- Create a report combining:
+-- Store 1 customers with label 'Store 1'
+-- Store 2 customers with label 'Store 2'
+-- Show full name and store label
+-- Keep all records including duplicates
+-- Order by last name
+
+
+
+-- Q5.5 [HARD — Deloitte style]
+-- Find film_ids that are in inventory 
+-- for store 1 BUT NOT in inventory 
+-- for store 2
+-- Then show those film titles and ratings
+-- (HINT: EXCEPT to get film_ids, 
+-- then JOIN to get titles)
+
+
+
+-- ================================================
+-- TOPIC 6: SUBQUERIES — Scalar and Multi-row
+-- Builds on: all above
+-- (Goldman Sachs / JP Morgan style)
+-- ================================================
+
+-- Q6.1 [EASY]
+-- Find all films with rental_rate 
+-- higher than the average rental_rate
+-- Show title and rental_rate
+-- Order by rental_rate DESC
+
+
+
+-- Q6.2 [EASY — classic interview]
+-- Find the customer who made the 
+-- single highest payment ever
+-- Show full name and that payment amount
+-- (HINT: subquery to find MAX amount)
+
+
+
+-- Q6.3 [MEDIUM — Amazon style]
+-- Find all customers who have made 
+-- MORE rentals than the average 
+-- number of rentals per customer
+-- Show name and their rental count
+
+
+
+-- Q6.4 [MEDIUM — JP Morgan style]
+-- Find all films that belong to 
+-- the same category as the film 
+-- called 'ACADEMY DINOSAUR'
+-- Show title and category
+-- Exclude 'ACADEMY DINOSAUR' itself
+-- (HINT: nested subqueries)
+
+
+
+-- Q6.5 [HARD — Goldman Sachs style]
+-- For each store, find the customer 
+-- who spent the most money
+-- Show store_id, customer full name, 
+-- and total spent
+-- (HINT: subquery inside WHERE or 
+-- use IN with grouped subquery)
+
+
+
+-- ================================================
+-- TOPIC 7: CORRELATED SUBQUERIES
+-- Builds on: all above
+-- (JP Morgan / Deloitte style)
+-- ================================================
+
+-- Q7.1 [EASY]
+-- Find all films where rental_rate is 
+-- higher than the average rental_rate 
+-- OF FILMS WITH THE SAME RATING
+-- Show title, rating, rental_rate
+-- (HINT: correlated subquery 
+-- referencing outer film's rating)
+
+
+
+-- Q7.2 [EASY]
+-- For each customer, show their 
+-- most recent rental date
+-- Show full name and last rental date
+-- (HINT: correlated subquery with MAX)
+
+
+
+-- Q7.3 [MEDIUM — TCS interview]
+-- Find customers whose total payment 
+-- is above the average total payment 
+-- across ALL customers
+-- Show name and their total
+
+
+
+-- Q7.4 [MEDIUM — Accenture style]
+-- For each film category, find the 
+-- most expensive film (highest rental_rate)
+-- Show category name, film title, 
+-- and rental rate
+-- (HINT: correlated subquery to find 
+-- max per category)
+
+
+
+-- Q7.5 [HARD — JP Morgan style]
+-- Find all customers who have rented 
+-- EVERY film in the 'Action' category
+-- (HINT: use correlated subquery 
+-- with COUNT comparison —
+-- a classic "division" query)
+
+
+
+-- ================================================
+-- TOPIC 8: CTEs — WITH clause basics
+-- Builds on: all above
+-- (Goldman Sachs / HDFC Tech style)
+-- ================================================
+
+-- Q8.1 [EASY]
+-- Using a CTE, find all customers 
+-- who have spent more than ₹150 total
+-- Show name and total spent
+
+
+
+-- Q8.2 [EASY]
+-- Using a CTE, find the top 5 
+-- most rented films
+-- Show title and rental count
+
+
+
+-- Q8.3 [MEDIUM — Amazon style]
+-- Using a CTE:
+-- Step 1: calculate total revenue 
+--         per film category
+-- Step 2: show only categories 
+--         above average revenue
+-- Show category and revenue
+
+
+
+-- Q8.4 [MEDIUM — JP Morgan style]
+-- Using a CTE, find customers who 
+-- rented more than 30 films 
+-- AND paid more than ₹150 total
+-- Show name, rental count, total paid
+
+
+
+-- Q8.5 [HARD — Goldman Sachs style]
+-- Using CTEs, build a customer 
+-- performance report:
+-- CTE 1: total rentals per customer
+-- CTE 2: total payments per customer
+-- Final: join both CTEs, show name,
+-- rentals, total paid, and 
+-- average payment per rental
+-- Order by total paid DESC
+-- Limit 10
+
+
+
+-- ================================================
+-- TOPIC 9: MULTIPLE CTEs CHAINED
+-- Builds on: all above
+-- (Deloitte / JP Morgan style)
+-- ================================================
+
+-- Q9.1 [EASY]
+-- CTE 1: total revenue per store
+-- Final: show store with higher revenue
+-- Show store_id and total revenue
+
+
+
+-- Q9.2 [MEDIUM]
+-- CTE 1: count rentals per customer
+-- CTE 2: categorize customers as 
+--        'High' (>30), 'Medium' (15-30),
+--        'Low' (<15) based on rentals
+-- Final: count how many customers 
+--        in each category
+-- Show category and count
+
+
+
+-- Q9.3 [MEDIUM — TCS style]
+-- CTE 1: total payments per customer
+-- CTE 2: rank customers by total paid 
+--        within each store
+-- Final: show top 3 per store
+-- Show store, name, total, rank
+
+
+
+-- Q9.4 [HARD — Accenture interview]
+-- CTE 1: revenue per film category 
+--        per month
+-- CTE 2: find the best month 
+--        for each category
+-- Final: show category, best month, 
+--        and revenue that month
+
+
+
+-- Q9.5 [HARD — Goldman Sachs style]
+-- CTE 1: customer rental counts
+-- CTE 2: customer payment totals  
+-- CTE 3: average payment per rental 
+--        per customer
+-- Final: find customers whose 
+--        avg payment per rental is 
+--        above the overall average
+-- Show name, avg payment per rental
+
+
+
+-- ================================================
+-- TOPIC 10: CASE WHEN + NULL HANDLING
+-- Builds on: all above
+-- (HDFC Tech / Deloitte style)
+-- ================================================
+
+-- Q10.1 [EASY]
+-- Categorize all films by rental_rate:
+-- 'Budget' if rate < 2.00
+-- 'Standard' if rate 2.00 to 3.99
+-- 'Premium' if rate >= 4.00
+-- Show title, rental_rate, category
+-- Order by rental_rate
+
+
+
+-- Q10.2 [EASY]
+-- For each customer show their 
+-- active status as 'Active' or 'Inactive'
+-- instead of 1 or 0
+-- Show name and status
+
+
+
+-- Q10.3 [MEDIUM — JP Morgan style]
+-- Show total payments split into:
+-- payments < ₹2 labelled 'Small'
+-- payments ₹2–₹5 labelled 'Medium'  
+-- payments > ₹5 labelled 'Large'
+-- Show count in each bucket
+-- (HINT: CASE WHEN inside COUNT)
+
+
+
+-- Q10.4 [MEDIUM — Amazon style]
+-- For each customer show:
+-- Name, total paid, 
+-- and a column 'payment_status':
+-- 'VIP' if total > ₹150
+-- 'Regular' if total ₹50–₹150
+-- 'Low' if total < ₹50
+-- Use COALESCE to handle 
+-- customers with NULL payments (show 0)
+
+
+
+-- Q10.5 [HARD — Goldman Sachs style]
+-- Monthly revenue report showing:
+-- Year, Month, Total Revenue,
+-- Previous month revenue (use COALESCE 
+-- to show 0 if no previous month),
+-- Growth label: 'Growth' if revenue 
+-- increased, 'Decline' if decreased,
+-- 'Same' if equal
+-- (HINT: CTE for monthly revenue + 
+-- CASE WHEN + COALESCE combined)
+
+
+
+-- ================================================
+-- TOPIC 11: DATE/TIME FUNCTIONS
+-- Builds on: all above
+-- (TCS / Infosys / JP Morgan style)
+-- ================================================
+
+-- Q11.1 [EASY]
+-- How many rentals happened 
+-- in each month of 2005?
+-- Show year, month, rental count
+-- Order by month
+
+
+
+-- Q11.2 [EASY]
+-- Find all payments made on a Sunday
+-- Show payment_id, amount, 
+-- payment_date, day name
+-- (HINT: TO_CHAR(payment_date, 'Day'))
+
+
+
+-- Q11.3 [MEDIUM — Accenture style]
+-- For each customer, calculate 
+-- how many days passed between 
+-- their first and last rental
+-- Show name and number of days
+-- Order by days DESC
+-- Top 10 only
+
+
+
+-- Q11.4 [MEDIUM — JP Morgan style]
+-- Find the busiest hour of the day 
+-- for payments
+-- Show hour (0-23) and payment count
+-- Order by count DESC
+
+
+
+-- Q11.5 [HARD — Goldman Sachs style]
+-- For each month, show:
+-- Total rentals that month
+-- Running total of rentals up to 
+-- that month (cumulative)
+-- Month over month growth percentage
+-- (HINT: CTE + date functions + 
+-- CASE WHEN for growth calculation)
+
+
+
+-- ================================================
+-- TOPIC 12: MIXED REVIEW
+-- All 14 topics combined
+-- Real JP Morgan / Goldman Sachs 
+-- final round style questions
+-- ================================================
+
+-- Q12.1 [MEDIUM]
+-- Using a CTE and CASE WHEN:
+-- Find each store's revenue 
+-- split by film category
+-- Label top category as 'Best Performer'
+-- and others as 'Others'
+
+
+
+-- Q12.2 [MEDIUM]
+-- Find customers who:
+-- - Rented more than 20 films
+-- - Paid more than ₹100 total
+-- - Have been active since 2006
+-- Show name, rentals, total paid
+-- Using CTEs
+
+
+
+-- Q12.3 [HARD]
+-- Find the month where each store 
+-- had its highest revenue ever
+-- Show store, month, year, revenue
+-- Use CTEs + date functions + subquery
+
+
+
+-- Q12.4 [HARD — Final round style]
+-- Customer retention report:
+-- For each month in 2005:
+-- Count new customers 
+-- (first rental that month)
+-- Count returning customers
+-- (rented before that month too)
+-- Show month, new, returning count
+
+
+
+-- Q12.5 [BOSS — JP Morgan final round]
+-- Full business intelligence report:
+-- Show for each film category:
+-- Total films available
+-- Total times rented
+-- Total revenue generated  
+-- Average revenue per rental
+-- Most popular film in category
+-- All in ONE query using CTEs
+-- Order by total revenue DESC
+
+
+
+-- ================================================
+-- ANSWERS
+-- Try all questions yourself first
+-- Only look after genuine attempt
+-- ================================================
+
+-- A1.1
+SELECT title, rental_rate, rating
+FROM film
+WHERE rating IN ('PG', 'PG-13')
+ORDER BY rental_rate DESC
+LIMIT 10;
+
+-- A1.2
+SELECT first_name, last_name, email
+FROM customer
+WHERE email LIKE '%sakilacustomer%'
+ORDER BY first_name;
+
+-- A1.3
+SELECT title, rental_rate, rental_duration
+FROM film
+WHERE rental_rate BETWEEN 2.99 AND 4.99
+AND rental_duration > 5
+ORDER BY rental_duration DESC, rental_rate ASC;
+
+-- A1.4
+SELECT title, description
+FROM film
+WHERE LOWER(title) LIKE '%love%'
+OR LOWER(title) LIKE '%war%'
+ORDER BY title;
+
+-- A1.5
+SELECT first_name, last_name
+FROM customer
+WHERE active = 1
+AND store_id = 1
+AND last_name >= 'A'
+AND last_name < 'N'
+ORDER BY last_name
+LIMIT 20;
+
+-- A2.1
+SELECT rating, COUNT(*) as total_films
+FROM film
+GROUP BY rating
+HAVING COUNT(*) > 200
+ORDER BY total_films DESC;
+
+-- A2.2
+SELECT 
+    rental_duration,
+    ROUND(AVG(rental_rate), 2) as avg_rate
+FROM film
+GROUP BY rental_duration
+ORDER BY rental_duration;
+
+-- A2.3
+SELECT 
+    rating,
+    MAX(rental_rate) as max_rate,
+    ROUND(AVG(rental_rate), 2) as avg_rate
+FROM film
+GROUP BY rating
+HAVING MAX(rental_rate) > 4.00
+AND AVG(rental_rate) > 3.00;
+
+-- A2.4
+SELECT 
+    store_id,
+    active,
+    COUNT(*) as customer_count
+FROM customer
+GROUP BY store_id, active
+ORDER BY store_id, active DESC;
+
+-- A2.5
+SELECT 
+    rating,
+    SUM(CASE WHEN rental_rate > 2.99 THEN 1 ELSE 0 END) 
+        as premium_films
+FROM film
+GROUP BY rating
+HAVING SUM(CASE WHEN rental_rate > 2.99 THEN 1 ELSE 0 END) > 100;
+
+-- A3.1
+SELECT 
+    c.first_name || ' ' || c.last_name as full_name,
+    p.amount
+FROM customer c
+JOIN payment p ON c.customer_id = p.customer_id
+ORDER BY c.last_name;
+
+-- A3.2
+SELECT f.title, cat.name as category
+FROM film f
+JOIN film_category fc ON f.film_id = fc.film_id
+JOIN category cat ON fc.category_id = cat.category_id
+WHERE cat.name = 'Action';
+
+-- A3.3
+SELECT 
+    c.customer_id,
+    c.first_name || ' ' || c.last_name as full_name,
+    SUM(p.amount) as total_paid
+FROM customer c
+JOIN payment p ON c.customer_id = p.customer_id
+GROUP BY c.customer_id, c.first_name, c.last_name
+HAVING SUM(p.amount) > 100
+ORDER BY total_paid DESC;
+
+-- A3.4
+SELECT 
+    a.first_name || ' ' || a.last_name as actor_name,
+    COUNT(fa.film_id) as film_count
+FROM actor a
+JOIN film_actor fa ON a.actor_id = fa.actor_id
+GROUP BY a.actor_id, a.first_name, a.last_name
+ORDER BY film_count DESC
+LIMIT 5;
+
+-- A3.5
+SELECT 
+    cat.name as category,
+    ROUND(AVG(p.amount), 2) as avg_payment
+FROM category cat
+JOIN film_category fc ON cat.category_id = fc.category_id
+JOIN inventory i ON fc.film_id = i.film_id
+JOIN rental r ON i.inventory_id = r.inventory_id
+JOIN payment p ON r.rental_id = p.rental_id
+GROUP BY cat.name
+HAVING AVG(p.amount) > 4.00
+ORDER BY avg_payment DESC;
+
+-- A4.1
+SELECT f.title
+FROM film f
+LEFT JOIN inventory i ON f.film_id = i.film_id
+WHERE i.film_id IS NULL;
+
+-- A4.2
+SELECT 
+    c.first_name || ' ' || c.last_name as full_name,
+    COUNT(r.rental_id) as total_rentals
+FROM customer c
+LEFT JOIN rental r ON c.customer_id = r.customer_id
+GROUP BY c.customer_id, c.first_name, c.last_name
+ORDER BY total_rentals DESC;
+
+-- A4.3
+SELECT 
+    s.first_name || ' ' || s.last_name as staff_name,
+    COALESCE(SUM(p.amount), 0) as total_processed
+FROM staff s
+LEFT JOIN payment p ON s.staff_id = p.staff_id
+GROUP BY s.staff_id, s.first_name, s.last_name;
+
+-- A4.4
+SELECT cat.name
+FROM category cat
+LEFT JOIN film_category fc ON cat.category_id = fc.category_id
+WHERE fc.film_id IS NULL;
+
+-- A4.5
+SELECT 
+    c.first_name || ' ' || c.last_name as full_name,
+    COUNT(DISTINCT r.rental_id) as total_rentals,
+    COUNT(DISTINCT p.payment_id) as total_payments,
+    COALESCE(SUM(p.amount), 0) as total_amount
+FROM customer c
+LEFT JOIN rental r ON c.customer_id = r.customer_id
+LEFT JOIN payment p ON c.customer_id = p.customer_id
+GROUP BY c.customer_id, c.first_name, c.last_name
+ORDER BY total_amount DESC;
+
+-- A5.1
+SELECT first_name FROM customer
+UNION
+SELECT first_name FROM staff
+ORDER BY first_name;
+
+-- A5.2
+SELECT customer_id FROM rental
+INTERSECT
+SELECT customer_id FROM payment;
+
+-- A5.3
+SELECT customer_id FROM rental
+EXCEPT
+SELECT customer_id FROM payment;
+
+-- A5.4
+SELECT 
+    first_name || ' ' || last_name as full_name,
+    last_name,
+    'Store 1' as store_label
+FROM customer WHERE store_id = 1
+UNION ALL
+SELECT 
+    first_name || ' ' || last_name,
+    last_name,
+    'Store 2'
+FROM customer WHERE store_id = 2
+ORDER BY last_name;
+
+-- A5.5
+SELECT f.title, f.rating
+FROM film f
+WHERE f.film_id IN (
+    SELECT film_id FROM inventory 
+    WHERE store_id = 1
+    EXCEPT
+    SELECT film_id FROM inventory 
+    WHERE store_id = 2
+);
+
+-- A6.1
+SELECT title, rental_rate
+FROM film
+WHERE rental_rate > (SELECT AVG(rental_rate) FROM film)
+ORDER BY rental_rate DESC;
+
+-- A6.2
+SELECT 
+    c.first_name || ' ' || c.last_name as full_name,
+    p.amount
+FROM customer c
+JOIN payment p ON c.customer_id = p.customer_id
+WHERE p.amount = (SELECT MAX(amount) FROM payment);
+
+-- A6.3
+SELECT 
+    c.first_name || ' ' || c.last_name as full_name,
+    COUNT(r.rental_id) as rental_count
+FROM customer c
+JOIN rental r ON c.customer_id = r.customer_id
+GROUP BY c.customer_id, c.first_name, c.last_name
+HAVING COUNT(r.rental_id) > (
+    SELECT AVG(rental_count) FROM (
+        SELECT COUNT(rental_id) as rental_count
+        FROM rental
+        GROUP BY customer_id
+    ) sub
+);
+
+-- A6.4
+SELECT f.title, cat.name as category
+FROM film f
+JOIN film_category fc ON f.film_id = fc.film_id
+JOIN category cat ON fc.category_id = cat.category_id
+WHERE fc.category_id = (
+    SELECT fc2.category_id
+    FROM film f2
+    JOIN film_category fc2 ON f2.film_id = fc2.film_id
+    WHERE f2.title = 'ACADEMY DINOSAUR'
+)
+AND f.title != 'ACADEMY DINOSAUR';
+
+-- A6.5
+SELECT 
+    i.store_id,
+    c.first_name || ' ' || c.last_name as full_name,
+    SUM(p.amount) as total_spent
+FROM customer c
+JOIN payment p ON c.customer_id = p.customer_id
+JOIN rental r ON p.rental_id = r.rental_id
+JOIN inventory i ON r.inventory_id = i.inventory_id
+GROUP BY i.store_id, c.customer_id, 
+         c.first_name, c.last_name
+HAVING SUM(p.amount) = (
+    SELECT MAX(store_total)
+    FROM (
+        SELECT i2.store_id, SUM(p2.amount) as store_total
+        FROM payment p2
+        JOIN rental r2 ON p2.rental_id = r2.rental_id
+        JOIN inventory i2 ON r2.inventory_id = i2.inventory_id
+        WHERE i2.store_id = i.store_id
+        GROUP BY i2.store_id, p2.customer_id
+    ) sub
+);
+
+-- A7.1
+SELECT f.title, f.rating, f.rental_rate
+FROM film f
+WHERE f.rental_rate > (
+    SELECT AVG(f2.rental_rate)
+    FROM film f2
+    WHERE f2.rating = f.rating
+)
+ORDER BY f.rating, f.rental_rate DESC;
+
+-- A7.2
+SELECT 
+    c.first_name || ' ' || c.last_name as full_name,
+    (SELECT MAX(r.rental_date)
+     FROM rental r
+     WHERE r.customer_id = c.customer_id) as last_rental
+FROM customer c
+ORDER BY last_rental DESC;
+
+-- A7.3
+SELECT 
+    c.first_name || ' ' || c.last_name as full_name,
+    SUM(p.amount) as total_paid
+FROM customer c
+JOIN payment p ON c.customer_id = p.customer_id
+GROUP BY c.customer_id, c.first_name, c.last_name
+HAVING SUM(p.amount) > (
+    SELECT AVG(customer_total)
+    FROM (
+        SELECT SUM(amount) as customer_total
+        FROM payment
+        GROUP BY customer_id
+    ) sub
+);
+
+-- A7.4
+SELECT 
+    cat.name as category,
+    f.title,
+    f.rental_rate
+FROM film f
+JOIN film_category fc ON f.film_id = fc.film_id
+JOIN category cat ON fc.category_id = cat.category_id
+WHERE f.rental_rate = (
+    SELECT MAX(f2.rental_rate)
+    FROM film f2
+    JOIN film_category fc2 ON f2.film_id = fc2.film_id
+    WHERE fc2.category_id = fc.category_id
+)
+ORDER BY cat.name;
+
+-- A7.5
+SELECT 
+    c.first_name || ' ' || c.last_name as full_name
+FROM customer c
+WHERE (
+    SELECT COUNT(DISTINCT fc.film_id)
+    FROM rental r
+    JOIN inventory i ON r.inventory_id = i.inventory_id
+    JOIN film_category fc ON i.film_id = fc.film_id
+    JOIN category cat ON fc.category_id = cat.category_id
+    WHERE r.customer_id = c.customer_id
+    AND cat.name = 'Action'
+) = (
+    SELECT COUNT(DISTINCT fc.film_id)
+    FROM film_category fc
+    JOIN category cat ON fc.category_id = cat.category_id
+    WHERE cat.name = 'Action'
+);
+
+-- A8.1
+WITH customer_spending AS (
+    SELECT 
+        c.customer_id,
+        c.first_name || ' ' || c.last_name as full_name,
+        SUM(p.amount) as total_spent
+    FROM customer c
+    JOIN payment p ON c.customer_id = p.customer_id
+    GROUP BY c.customer_id, c.first_name, c.last_name
+)
+SELECT full_name, total_spent
+FROM customer_spending
+WHERE total_spent > 150
+ORDER BY total_spent DESC;
+
+-- A8.2
+WITH film_rentals AS (
+    SELECT 
+        f.title,
+        COUNT(r.rental_id) as rental_count
+    FROM film f
+    JOIN inventory i ON f.film_id = i.film_id
+    JOIN rental r ON i.inventory_id = r.inventory_id
+    GROUP BY f.film_id, f.title
+)
+SELECT title, rental_count
+FROM film_rentals
+ORDER BY rental_count DESC
+LIMIT 5;
+
+-- A8.3
+WITH category_revenue AS (
+    SELECT 
+        cat.name as category,
+        SUM(p.amount) as total_revenue
+    FROM category cat
+    JOIN film_category fc ON cat.category_id = fc.category_id
+    JOIN inventory i ON fc.film_id = i.film_id
+    JOIN rental r ON i.inventory_id = r.inventory_id
+    JOIN payment p ON r.rental_id = p.rental_id
+    GROUP BY cat.name
+)
+SELECT category, total_revenue
+FROM category_revenue
+WHERE total_revenue > (SELECT AVG(total_revenue) FROM category_revenue)
+ORDER BY total_revenue DESC;
+
+-- A8.4
+WITH rental_counts AS (
+    SELECT customer_id, COUNT(*) as total_rentals
+    FROM rental GROUP BY customer_id
+),
+payment_totals AS (
+    SELECT customer_id, SUM(amount) as total_paid
+    FROM payment GROUP BY customer_id
+)
+SELECT 
+    c.first_name || ' ' || c.last_name as full_name,
+    rc.total_rentals,
+    pt.total_paid
+FROM customer c
+JOIN rental_counts rc ON c.customer_id = rc.customer_id
+JOIN payment_totals pt ON c.customer_id = pt.customer_id
+WHERE rc.total_rentals > 30
+AND pt.total_paid > 150;
+
+-- A8.5
+WITH rental_counts AS (
+    SELECT customer_id, COUNT(*) as total_rentals
+    FROM rental GROUP BY customer_id
+),
+payment_totals AS (
+    SELECT customer_id, SUM(amount) as total_paid
+    FROM payment GROUP BY customer_id
+)
+SELECT 
+    c.first_name || ' ' || c.last_name as full_name,
+    rc.total_rentals,
+    COALESCE(pt.total_paid, 0) as total_paid,
+    ROUND(COALESCE(pt.total_paid, 0) / 
+          NULLIF(rc.total_rentals, 0), 2) as avg_per_rental
+FROM customer c
+JOIN rental_counts rc ON c.customer_id = rc.customer_id
+LEFT JOIN payment_totals pt ON c.customer_id = pt.customer_id
+ORDER BY total_paid DESC
+LIMIT 10;
+
+-- A9.1
+WITH store_revenue AS (
+    SELECT 
+        i.store_id,
+        SUM(p.amount) as total_revenue
+    FROM payment p
+    JOIN rental r ON p.rental_id = r.rental_id
+    JOIN inventory i ON r.inventory_id = i.inventory_id
+    GROUP BY i.store_id
+)
+SELECT store_id, total_revenue
+FROM store_revenue
+WHERE total_revenue = (SELECT MAX(total_revenue) FROM store_revenue);
+
+-- A9.2
+WITH rental_counts AS (
+    SELECT customer_id, COUNT(*) as total_rentals
+    FROM rental GROUP BY customer_id
+),
+categorized AS (
+    SELECT 
+        CASE 
+            WHEN total_rentals > 30 THEN 'High'
+            WHEN total_rentals BETWEEN 15 AND 30 THEN 'Medium'
+            ELSE 'Low'
+        END as customer_category
+    FROM rental_counts
+)
+SELECT customer_category, COUNT(*) as customer_count
+FROM categorized
+GROUP BY customer_category;
+
+-- A9.3
+WITH payment_totals AS (
+    SELECT 
+        c.customer_id,
+        c.store_id,
+        c.first_name || ' ' || c.last_name as full_name,
+        SUM(p.amount) as total_paid
+    FROM customer c
+    JOIN payment p ON c.customer_id = p.customer_id
+    GROUP BY c.customer_id, c.store_id, 
+             c.first_name, c.last_name
+),
+ranked AS (
+    SELECT *,
+        ROW_NUMBER() OVER (
+            PARTITION BY store_id 
+            ORDER BY total_paid DESC
+        ) as rank
+    FROM payment_totals
+)
+SELECT store_id, full_name, total_paid, rank
+FROM ranked
+WHERE rank <= 3
+ORDER BY store_id, rank;
+
+-- A9.4
+WITH monthly_revenue AS (
+    SELECT 
+        cat.name as category,
+        EXTRACT(YEAR FROM p.payment_date) as year,
+        EXTRACT(MONTH FROM p.payment_date) as month,
+        SUM(p.amount) as revenue
+    FROM payment p
+    JOIN rental r ON p.rental_id = r.rental_id
+    JOIN inventory i ON r.inventory_id = i.inventory_id
+    JOIN film_category fc ON i.film_id = fc.film_id
+    JOIN category cat ON fc.category_id = cat.category_id
+    GROUP BY cat.name, year, month
+),
+best_month AS (
+    SELECT 
+        category,
+        year,
+        month,
+        revenue,
+        MAX(revenue) OVER (PARTITION BY category) as max_rev
+    FROM monthly_revenue
+)
+SELECT category, year, month, revenue
+FROM best_month
+WHERE revenue = max_rev
+ORDER BY category;
+
+-- A9.5
+WITH rental_counts AS (
+    SELECT customer_id, COUNT(*) as total_rentals
+    FROM rental GROUP BY customer_id
+),
+payment_totals AS (
+    SELECT customer_id, SUM(amount) as total_paid
+    FROM payment GROUP BY customer_id
+),
+avg_per_rental AS (
+    SELECT 
+        c.customer_id,
+        c.first_name || ' ' || c.last_name as full_name,
+        ROUND(pt.total_paid / rc.total_rentals, 2) 
+            as avg_payment_per_rental
+    FROM customer c
+    JOIN rental_counts rc ON c.customer_id = rc.customer_id
+    JOIN payment_totals pt ON c.customer_id = pt.customer_id
+)
+SELECT full_name, avg_payment_per_rental
+FROM avg_per_rental
+WHERE avg_payment_per_rental > (
+    SELECT AVG(avg_payment_per_rental) 
+    FROM avg_per_rental
+)
+ORDER BY avg_payment_per_rental DESC;
+
+-- A10.1
+SELECT 
+    title,
+    rental_rate,
+    CASE 
+        WHEN rental_rate < 2.00 THEN 'Budget'
+        WHEN rental_rate < 4.00 THEN 'Standard'
+        ELSE 'Premium'
+    END as price_category
+FROM film
+ORDER BY rental_rate;
+
+-- A10.2
+SELECT 
+    first_name || ' ' || last_name as full_name,
+    CASE WHEN active = 1 THEN 'Active' 
+         ELSE 'Inactive' END as status
+FROM customer;
+
+-- A10.3
+SELECT 
+    CASE 
+        WHEN amount < 2 THEN 'Small'
+        WHEN amount <= 5 THEN 'Medium'
+        ELSE 'Large'
+    END as payment_bucket,
+    COUNT(*) as total_count
+FROM payment
+GROUP BY payment_bucket;
+
+-- A10.4
+WITH customer_totals AS (
+    SELECT 
+        c.customer_id,
+        c.first_name || ' ' || c.last_name as full_name,
+        COALESCE(SUM(p.amount), 0) as total_paid
+    FROM customer c
+    LEFT JOIN payment p ON c.customer_id = p.customer_id
+    GROUP BY c.customer_id, c.first_name, c.last_name
+)
+SELECT 
+    full_name,
+    total_paid,
+    CASE 
+        WHEN total_paid > 150 THEN 'VIP'
+        WHEN total_paid >= 50 THEN 'Regular'
+        ELSE 'Low'
+    END as payment_status
+FROM customer_totals
+ORDER BY total_paid DESC;
+
+-- A10.5
+WITH monthly AS (
+    SELECT 
+        EXTRACT(YEAR FROM payment_date) as year,
+        EXTRACT(MONTH FROM payment_date) as month,
+        SUM(amount) as revenue
+    FROM payment
+    GROUP BY year, month
+),
+with_prev AS (
+    SELECT *,
+        LAG(revenue) OVER (ORDER BY year, month) as prev_revenue
+    FROM monthly
+)
+SELECT 
+    year, month, revenue,
+    COALESCE(prev_revenue, 0) as prev_revenue,
+    CASE 
+        WHEN prev_revenue IS NULL THEN 'First Month'
+        WHEN revenue > prev_revenue THEN 'Growth'
+        WHEN revenue < prev_revenue THEN 'Decline'
+        ELSE 'Same'
+    END as trend
+FROM with_prev
+ORDER BY year, month;
+
+-- A11.1
+SELECT 
+    EXTRACT(YEAR FROM rental_date) as year,
+    EXTRACT(MONTH FROM rental_date) as month,
+    COUNT(*) as rental_count
+FROM rental
+WHERE EXTRACT(YEAR FROM rental_date) = 2005
+GROUP BY year, month
+ORDER BY month;
+
+-- A11.2
+SELECT 
+    payment_id, amount, payment_date,
+    TO_CHAR(payment_date, 'Day') as day_name
+FROM payment
+WHERE EXTRACT(DOW FROM payment_date) = 0;
+
+-- A11.3
+SELECT 
+    c.first_name || ' ' || c.last_name as full_name,
+    MAX(r.rental_date) - MIN(r.rental_date) as days_span
+FROM customer c
+JOIN rental r ON c.customer_id = r.customer_id
+GROUP BY c.customer_id, c.first_name, c.last_name
+ORDER BY days_span DESC
+LIMIT 10;
+
+-- A11.4
+SELECT 
+    EXTRACT(HOUR FROM payment_date) as hour,
+    COUNT(*) as payment_count
+FROM payment
+GROUP BY hour
+ORDER BY payment_count DESC;
+
+-- A11.5
+WITH monthly AS (
+    SELECT 
+        EXTRACT(YEAR FROM rental_date) as year,
+        EXTRACT(MONTH FROM rental_date) as month,
+        COUNT(*) as total_rentals
+    FROM rental
+    GROUP BY year, month
+),
+with_cumulative AS (
+    SELECT *,
+        SUM(total_rentals) OVER (
+            ORDER BY year, month
+        ) as cumulative_rentals,
+        LAG(total_rentals) OVER (
+            ORDER BY year, month
+        ) as prev_month
+    FROM monthly
+)
+SELECT 
+    year, month, total_rentals,
+    cumulative_rentals,
+    CASE 
+        WHEN prev_month IS NULL THEN 'First Month'
+        WHEN total_rentals > prev_month THEN 'Growth'
+        WHEN total_rentals < prev_month THEN 'Decline'
+        ELSE 'Same'
+    END as trend
+FROM with_cumulative
+ORDER BY year, month;
+
+-- A12.1
+WITH category_revenue AS (
+    SELECT 
+        i.store_id,
+        cat.name as category,
+        SUM(p.amount) as revenue
+    FROM payment p
+    JOIN rental r ON p.rental_id = r.rental_id
+    JOIN inventory i ON r.inventory_id = i.inventory_id
+    JOIN film_category fc ON i.film_id = fc.film_id
+    JOIN category cat ON fc.category_id = cat.category_id
+    GROUP BY i.store_id, cat.name
+),
+ranked AS (
+    SELECT *,
+        RANK() OVER (
+            PARTITION BY store_id 
+            ORDER BY revenue DESC
+        ) as rnk
+    FROM category_revenue
+)
+SELECT 
+    store_id, category, revenue,
+    CASE WHEN rnk = 1 THEN 'Best Performer' 
+         ELSE 'Others' END as label
+FROM ranked
+ORDER BY store_id, revenue DESC;
+
+-- A12.2
+WITH rentals AS (
+    SELECT customer_id, COUNT(*) as total_rentals,
+    MAX(rental_date) as last_rental
+    FROM rental GROUP BY customer_id
+),
+payments AS (
+    SELECT customer_id, SUM(amount) as total_paid
+    FROM payment GROUP BY customer_id
+)
+SELECT 
+    c.first_name || ' ' || c.last_name as full_name,
+    r.total_rentals, p.total_paid
+FROM customer c
+JOIN rentals r ON c.customer_id = r.customer_id
+JOIN payments p ON c.customer_id = p.customer_id
+WHERE r.total_rentals > 20
+AND p.total_paid > 100
+AND EXTRACT(YEAR FROM r.last_rental) >= 2006;
+
+-- A12.3
+WITH monthly_store AS (
+    SELECT 
+        i.store_id,
+        EXTRACT(YEAR FROM p.payment_date) as year,
+        EXTRACT(MONTH FROM p.payment_date) as month,
+        SUM(p.amount) as revenue
+    FROM payment p
+    JOIN rental r ON p.rental_id = r.rental_id
+    JOIN inventory i ON r.inventory_id = i.inventory_id
+    GROUP BY i.store_id, year, month
+)
+SELECT store_id, year, month, revenue
+FROM monthly_store ms
+WHERE revenue = (
+    SELECT MAX(revenue) 
+    FROM monthly_store ms2
+    WHERE ms2.store_id = ms.store_id
+)
+ORDER BY store_id;
+
+-- A12.4
+WITH first_rentals AS (
+    SELECT 
+        customer_id,
+        MIN(rental_date) as first_rental,
+        EXTRACT(MONTH FROM MIN(rental_date)) as first_month
+    FROM rental
+    WHERE EXTRACT(YEAR FROM rental_date) = 2005
+    GROUP BY customer_id
+),
+monthly_activity AS (
+    SELECT 
+        EXTRACT(MONTH FROM rental_date) as month,
+        customer_id
+    FROM rental
+    WHERE EXTRACT(YEAR FROM rental_date) = 2005
+    GROUP BY month, customer_id
+)
+SELECT 
+    ma.month,
+    COUNT(CASE WHEN ma.month = fr.first_month 
+               THEN 1 END) as new_customers,
+    COUNT(CASE WHEN ma.month != fr.first_month 
+               THEN 1 END) as returning_customers
+FROM monthly_activity ma
+JOIN first_rentals fr ON ma.customer_id = fr.customer_id
+GROUP BY ma.month
+ORDER BY ma.month;
+
+-- A12.5
+WITH film_counts AS (
+    SELECT fc.category_id, COUNT(*) as total_films
+    FROM film_category fc GROUP BY fc.category_id
+),
+rental_stats AS (
+    SELECT 
+        fc.category_id,
+        COUNT(r.rental_id) as total_rentals,
+        SUM(p.amount) as total_revenue
+    FROM film_category fc
+    JOIN inventory i ON fc.film_id = i.film_id
+    JOIN rental r ON i.inventory_id = r.inventory_id
+    JOIN payment p ON r.rental_id = p.rental_id
+    GROUP BY fc.category_id
+),
+top_film AS (
+    SELECT DISTINCT ON (fc.category_id)
+        fc.category_id,
+        f.title as top_film
+    FROM film_category fc
+    JOIN inventory i ON fc.film_id = i.film_id
+    JOIN rental r ON i.inventory_id = r.inventory_id
+    JOIN film f ON fc.film_id = f.film_id
+    GROUP BY fc.category_id, f.title
+    ORDER BY fc.category_id, COUNT(r.rental_id) DESC
+)
+SELECT 
+    cat.name as category,
+    fc.total_films,
+    rs.total_rentals,
+    rs.total_revenue,
+    ROUND(rs.total_revenue / rs.total_rentals, 2) 
+        as avg_revenue_per_rental,
+    tf.top_film
+FROM category cat
+JOIN film_counts fc ON cat.category_id = fc.category_id
+JOIN rental_stats rs ON cat.category_id = rs.category_id
+JOIN top_film tf ON cat.category_id = tf.category_id
+ORDER BY rs.total_revenue DESC;
